@@ -4,6 +4,7 @@ import { CHURN_CARDS, INTENSITY_BLURBS } from './constants';
 import { resolveDiceRolls } from './utils/dice';
 import { FormatMechanics } from './components/FormatMechanics';
 import { DialProgress } from './components/DialProgress';
+import { ChurnLogEntry } from './components/ChurnLogEntry';
 
 export default function App() {
 	const [churn, setChurn] = useState(0);
@@ -144,19 +145,16 @@ export default function App() {
 									</div>
 								)}
 								{history.map((entry) => (
-									<div key={entry.id} className="bg-slate-800/30 rounded-lg p-3 text-xs flex flex-col gap-1.5 border-l-2 border-slate-600 group">
-										<div className="flex justify-between items-center mb-1">
-											<span className="text-slate-400 font-medium">{entry.time} &bull; {entry.level} PTS</span>
-											<span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${entry.severity === 'MINOR' ? 'bg-amber-500/20 text-amber-400' : entry.severity === 'MAJOR' ? 'bg-orange-500/20 text-orange-400' : entry.severity === 'EPIC' ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
-												{entry.severity}
-											</span>
-										</div>
-										<span className="font-bold text-slate-200 text-sm">{entry.card}</span>
-										<p className="text-slate-400 leading-relaxed mt-0.5"><FormatMechanics text={entry.body} /></p>
-										<button onClick={() => handlePrepareLLM(entry.llmPayload)} className="mt-2 text-left text-cyan-500 hover:text-cyan-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-											<Settings className="w-3 h-3" /> Log LLM Payload
-										</button>
-									</div>
+									<ChurnLogEntry
+										key={entry.id}
+										time={entry.time}
+										level={entry.level}
+										severity={entry.severity}
+										card={entry.card}
+										body={entry.body}
+										llmPayload={entry.llmPayload}
+										onPrepareLLM={handlePrepareLLM}
+									/>
 								))}
 							</div>
 						</div>
