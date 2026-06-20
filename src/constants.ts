@@ -75,7 +75,7 @@ export const CHURN_CARDS: ChurnCard[] = [
 		title: "Doors and Corners",
 		minor: "Adversaries equal to party size appear OR current adversaries gain +5 Fortune Points.",
 		major: "Adversaries equal to party size appear with big guns. Adversaries gain grenades/grenade launchers (range 100/150 meters) OR they gain +10 Fortune Points.",
-		epic: "An adversary appears wearing power armour OR reinforcements equal to thrice the party size arrives on the scene."
+		epic: "{An adversary appears wearing power armour|Reinforcements equal to thrice the party size arrive on the scene}."
 	},
 	{
 		id: 11,
