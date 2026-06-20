@@ -60,7 +60,7 @@ export const CHURN_CARDS: ChurnCard[] = [
 		id: 8,
 		title: "Do I Know You?",
 		minor: "A curious NPC intrudes upon the situation, (allegedly) mistaking the next PC to act for an old acquaintance or ally. This complicates the current situation, increasing the TN by +2 for any other action until having dealt with the curious NPC.",
-		major: "A NPC intrudes upon the situation, mistaking the next PC to act for an old adversary. This complicates the situation, disfavourably shifting the attitude of any other NPCs two steps until or unless the situation with the intruding NPC has been or can be resolved.",
+		major: "A NPC intrudes upon the situation, mistaking the next PC to act for an old adversary. This complicates the situation, disfavourably shifting the attitude of any other NPCs (-2 Relationship) until or unless the situation with the intruding NPC has been or can be resolved.",
 		epic: "A NPC interacting with the players infers a secret the group keeps, that may have disastrous consequences if spread."
 	},
 	{
