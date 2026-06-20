@@ -81,7 +81,7 @@ export const CHURN_CARDS: ChurnCard[] = [
 		id: 11,
 		title: "The Details, Are Not The Details",
 		minor: "An additional piece of information or ability test is needed to overcome an obstacle.",
-		major: "Enemies set trap for the party. PCs are ambushed by enemies equal to party size OR must roll to avoid a 3d6 damage hazard.",
+		major: "Enemies set trap for the party. {PCs are ambushed by enemies equal to party size|PCs must roll to avoid a 3d6 damage hazard}.",
 		epic: "It comes to light that the authorities are after the PCs. They have been framed for a crime they didn't commit."
 	},
 	{
