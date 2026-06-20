@@ -38,11 +38,11 @@ export const FormatMechanics = ({ text, isTooltip = false }: FormatMechanicsProp
 				const matchedRefKey = Object.keys(REFERENCE_TOOLTIPS).find(k => k.toLowerCase() === refPart.toLowerCase());
 				if (matchedRefKey) {
 					return (
-						<span key={`ref-${i}`} className="relative inline-block group cursor-help mx-0.5 z-10">
+						<span key={`ref-${i}`} className="relative inline-block group/tooltip cursor-help mx-0.5 z-10">
 							<span className="underline decoration-dashed decoration-slate-500 text-slate-300 hover:text-cyan-400 transition-colors">
 								{refPart}
 							</span>
-							<span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-72 p-3 bg-slate-800 text-slate-200 text-xs leading-relaxed rounded-lg border border-slate-600 shadow-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
+							<span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-72 p-3 bg-slate-800 text-slate-200 text-xs leading-relaxed rounded-lg border border-slate-600 shadow-2xl opacity-0 group-hover/tooltip:opacity-100 transition-opacity pointer-events-none z-50">
 								<FormatMechanics text={REFERENCE_TOOLTIPS[matchedRefKey] || ""} isTooltip={true} />
 								<span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-slate-800 border-b border-r border-slate-600 transform rotate-45"></span>
 							</span>
