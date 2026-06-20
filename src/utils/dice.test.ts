@@ -36,4 +36,14 @@ describe('resolveDiceRolls', () => {
 	test('is case insensitive', () => {
 		expect(resolveDiceRolls('Roll 1D6')).toBe('Roll 4');
 	});
+
+	test('selects first choice when random is low', () => {
+		mathRandomSpy.mockReturnValue(0.25);
+		expect(resolveDiceRolls('{Choice A|Choice B}')).toBe('Choice A');
+	});
+
+	test('selects second choice when random is high', () => {
+		mathRandomSpy.mockReturnValue(0.75);
+		expect(resolveDiceRolls('{Choice A|Choice B}')).toBe('Choice B');
+	});
 });

@@ -33,7 +33,7 @@ export const CHURN_CARDS: ChurnCard[] = [
 		title: "Stress Test",
 		minor: "The pressure is on! The PC who triggered this churn's next test will be with a +3 to the TN.",
 		major: "A new problem appears as a result of a PC's choices, triggering a challenge test with a success threshold of 15.",
-		epic: "A new, seemingly insurmountable, problem arises from a PC's past choices OR the current situation gets exponentially worse, becoming life threatening. PCs must make a collective sacrifice to survive it."
+		epic: "{A new, seemingly insurmountable, problem arises from a PC's past choices|The current situation gets exponentially worse, becoming life threatening}. PCs must make a collective sacrifice to survive it."
 	},
 	{
 		id: 5,
