@@ -30,3 +30,16 @@ export const TooltipOnly: Story = {
 		isTooltip: true,
 	},
 };
+
+export const ReferenceNoParentheses: Story = {
+	args: {
+		text: 'A critical air leak happens. After that, see Suffocation, page 206.',
+	},
+};
+
+export const ComplexMixedText: Story = {
+	args: {
+		text: 'Take 1d6 damage. Make a TN 15 Dexterity test. Also, see Exposure, page 205.',
+	},
+};
+

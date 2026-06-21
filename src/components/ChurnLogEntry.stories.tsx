@@ -21,8 +21,6 @@ export const Minor: Story = {
 		severity: 'MINOR',
 		card: CHURN_CARDS[0]!.title,
 		body: CHURN_CARDS[0]!.minor,
-		llmPayload: { text: 'Some payload info' },
-		onPrepareLLM: (payload) => console.log(payload),
 	},
 };
 
@@ -33,8 +31,6 @@ export const Major: Story = {
 		severity: 'MAJOR',
 		card: CHURN_CARDS[0]!.title,
 		body: CHURN_CARDS[0]!.major,
-		llmPayload: { text: 'Some payload info' },
-		onPrepareLLM: (payload) => console.log(payload),
 	},
 };
 
@@ -45,8 +41,6 @@ export const Epic: Story = {
 		severity: 'EPIC',
 		card: CHURN_CARDS[0]!.title,
 		body: CHURN_CARDS[0]!.epic,
-		llmPayload: { text: 'Some payload info' },
-		onPrepareLLM: (payload) => console.log(payload),
 	},
 };
 
@@ -123,8 +117,6 @@ export const AllEventsLogFeed: Story = {
 						severity={entry.severity}
 						card={entry.card}
 						body={entry.body}
-						llmPayload={{ body: entry.body }}
-						onPrepareLLM={(payload) => console.log('LLM Payload logged:', payload)}
 					/>
 				))}
 			</div>
@@ -132,5 +124,23 @@ export const AllEventsLogFeed: Story = {
 	},
 	parameters: {
 		layout: 'fullscreen',
+	},
+};
+
+export const TooltipOpen: Story = {
+	args: {
+		time: '12:00 PM',
+		level: 10,
+		severity: 'MINOR',
+		card: CHURN_CARDS[0]!.title,
+		body: CHURN_CARDS[0]!.minor,
+	},
+	play: async ({ canvasElement }) => {
+		// Wait for component to mount and layout to stabilize
+		await new Promise((resolve) => setTimeout(resolve, 150));
+		const button = canvasElement.querySelector('button[popovertarget]');
+		if (button instanceof HTMLButtonElement) {
+			button.click();
+		}
 	},
 };

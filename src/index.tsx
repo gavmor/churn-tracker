@@ -1,21 +1,22 @@
 import { Dices, FileText, Info, Minus, Plus, RotateCcw, Settings, X } from 'lucide-react';
 import React, { useState } from 'react';
 import { CHURN_CARDS, INTENSITY_BLURBS } from './constants';
-import { resolveDiceRolls } from './utils/dice';
+import { resolvePrecompiledChoices } from './utils/precompiledResolution';
 import { FormatMechanics } from './components/FormatMechanics';
 import { DialProgress } from './components/DialProgress';
 import { ChurnLogEntry } from './components/ChurnLogEntry';
 
 export default function App() {
 	const [churn, setChurn] = useState(0);
+	
+	// Pattern 1: Stateless State Separation & Memory Compactness
+	// The history queue contains only resolved dynamic values. Static databases
+	// (like CHURN_CARDS and REFERENCE_TOOLTIPS) remain out-of-state, keeping
+	// the React state payload lightweight and preventing state replication lag.
 	const [history, setHistory] = useState<any[]>([]);
 	const [sceneContext, setSceneContext] = useState("");
 	const [showRules, setShowRules] = useState(false);
 	const [isRolling, setIsRolling] = useState(false);
-
-	const handlePrepareLLM = (payload: any) => {
-		console.log("Ready for LLM Inference:", payload);
-	};
 
 	const addToHistory = (level: number, eventSeverity: string, card: any) => {
 		let effectBody = "You narrowly escaped the whims of fate this time.";
@@ -28,7 +29,10 @@ export default function App() {
 			if (eventSeverity === 'EPIC') effectBody = card.epic;
 		}
 
-		const resolvedBody = resolveDiceRolls(effectBody);
+		// Pattern 2a: Precompiled-Resolution
+		// Procedural narrative logic and choice paths are resolved in the backend
+		// compile phase before being committed to state.
+		const resolvedBody = resolvePrecompiledChoices(effectBody);
 
 		setHistory(prev => [{
 			id: Date.now() + Math.random(),
@@ -37,11 +41,6 @@ export default function App() {
 			severity: eventSeverity,
 			card: cardTitle,
 			body: resolvedBody,
-			llmPayload: {
-				passage: resolvedBody,
-				context: sceneContext,
-				intensityBlurb: INTENSITY_BLURBS[eventSeverity] || ""
-			}
 		}, ...prev].slice(0, 5));
 	};
 
@@ -152,8 +151,6 @@ export default function App() {
 										severity={entry.severity}
 										card={entry.card}
 										body={entry.body}
-										llmPayload={entry.llmPayload}
-										onPrepareLLM={handlePrepareLLM}
 									/>
 								))}
 							</div>

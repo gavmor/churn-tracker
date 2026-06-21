@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@layer base {
+  /* Clear default browser styles for native popovers to match our custom UI */
+  [popover] {
+    padding: 0;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    color: inherit;
+  }
+  [popover]::backdrop {
+    background: transparent;
+  }
+}

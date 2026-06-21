@@ -1,6 +1,5 @@
 import React from 'react';
 import { FormatMechanics } from './FormatMechanics';
-import { Settings } from 'lucide-react';
 
 export type SeverityType = 'MINOR' | 'MAJOR' | 'EPIC' | 'NONE';
 
@@ -10,8 +9,6 @@ export interface ChurnLogEntryProps {
 	severity: SeverityType;
 	card: string;
 	body: string;
-	llmPayload?: any;
-	onPrepareLLM?: (payload: any) => void;
 }
 
 export const ChurnLogEntry = ({
@@ -20,8 +17,6 @@ export const ChurnLogEntry = ({
 	severity,
 	card,
 	body,
-	llmPayload,
-	onPrepareLLM,
 }: ChurnLogEntryProps) => {
 	const severityColors = {
 		MINOR: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
@@ -52,18 +47,9 @@ export const ChurnLogEntry = ({
 			</div>
 			
 			<span className="font-bold text-slate-200 text-sm">{card}</span>
-			<p className="text-slate-350 leading-relaxed mt-0.5">
+			<div className="text-slate-350 leading-relaxed mt-0.5">
 				<FormatMechanics text={body} />
-			</p>
-			
-			{llmPayload && onPrepareLLM && (
-				<button
-					onClick={() => onPrepareLLM(llmPayload)}
-					className="mt-2 text-left text-cyan-500 hover:text-cyan-400 font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center gap-1 cursor-pointer"
-				>
-					<Settings className="w-3 h-3" /> Log LLM Payload
-				</button>
-			)}
+			</div>
 		</div>
 	);
 };
